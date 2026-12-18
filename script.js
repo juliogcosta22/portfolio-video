@@ -18,7 +18,7 @@
   const attrPt = new WeakMap();
   const translateStatic = () => {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: n => n.parentElement.closest("script, #video-grid, #thumb-grid, [data-site], #tc, #quote-sent h3, #quote-sent p, #sent-actions, #quote-error") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+      acceptNode: n => n.parentElement.closest("script, #video-grid, #thumb-grid, .filters, [data-site], #tc, #quote-sent h3, #quote-sent p, #sent-actions, #quote-error") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
     });
     for (let n; (n = walker.nextNode());) {
       if (n.__pt === undefined) {
@@ -66,6 +66,24 @@
     requestAnimationFrame(tick);
   })(t0);
 
+  // ---------- Trabalhos (data.json, editado pelo painel /admin) ----------
+  // Aparece no site: item visível cuja categoria também está visível.
+  let VIDEOS = [], THUMBS = [], CATS = [];
+  const catOf = id => CATS.find(c => c.id === id);
+  const onSite = it => it.visivel !== false && (!it.categoria || catOf(it.categoria)?.visivel !== false);
+  const filtro = { video: "todos", thumb: "todos" };
+
+  // Chips: "Todos" + categorias visíveis que têm trabalho no site. Uma categoria só não precisa de filtro.
+  const renderFilters = (secao, list, el) => {
+    const used = new Set(list.filter(onSite).map(it => it.categoria));
+    const cats = CATS.filter(c => c.secao === secao && c.visivel !== false && used.has(c.id));
+    if (!cats.some(c => c.id === filtro[secao])) filtro[secao] = "todos";
+    el.hidden = cats.length < 2;
+    el.innerHTML = [{ id: "todos", label: t("Todos") }, ...cats.map(c => ({ id: c.id, label: L(c, "nome") }))]
+      .map(f => `<button class="chip ${f.id === filtro[secao] ? "is-active" : ""}" data-filter="${esc(f.id)}" role="tab" aria-selected="${f.id === filtro[secao]}">${esc(f.label)}</button>`).join("");
+  };
+  const hiddenByFilter = (secao, it) => filtro[secao] !== "todos" && it.categoria !== filtro[secao];
+
   // ---------- Vídeos ----------
   const ytThumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
   const videoMedia = v => {
@@ -75,38 +93,41 @@
       : `<span class="ph ph--video" style="--c:${esc(v.cor || "#3d5afe")}"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>`;
   };
   const renderVideos = () => {
-    const filtro = $(".filters .chip.is-active")?.dataset.filter || "todos";
-    $("#video-grid").innerHTML = (window.VIDEOS || []).map((v, i) => `
-      <button class="card reveal is-in ${v.formato === "vertical" ? "card--vertical" : ""}" data-kind="video" data-i="${i}" data-formato="${esc(v.formato)}" ${filtro !== "todos" && v.formato !== filtro ? "hidden" : ""}>
+    renderFilters("video", VIDEOS, $("#video-filters"));
+    $("#video-grid").innerHTML = VIDEOS.map((v, i) => onSite(v) ? `
+      <button class="card reveal is-in ${v.formato === "vertical" ? "card--vertical" : ""}" data-kind="video" data-i="${i}" ${hiddenByFilter("video", v) ? "hidden" : ""}>
         <span class="card__media">
-          <span class="badge">${esc(L(v, "tipo"))}</span>
+          ${catOf(v.categoria) ? `<span class="badge">${esc(L(catOf(v.categoria), "nome"))}</span>` : ""}
           ${v.duracao ? `<span class="badge badge--r">${esc(v.duracao)}</span>` : ""}
           ${videoMedia(v)}
         </span>
         <span class="card__info"><span><span class="card__title">${esc(L(v, "titulo"))}</span><br><span class="card__sub">${esc(v.canal)}</span>
         ${v.resumo ? `<span class="card__resumo">${esc(L(v, "resumo"))}</span>` : ""}</span></span>
-      </button>`).join("");
+      </button>` : "").join("");
   };
 
-  $$(".filters .chip").forEach(chip => chip.addEventListener("click", () => {
-    $$(".filters .chip").forEach(c => { c.classList.toggle("is-active", c === chip); c.setAttribute("aria-selected", c === chip); });
-    const f = chip.dataset.filter;
-    $$("#video-grid .card").forEach(card => { card.hidden = f !== "todos" && card.dataset.formato !== f; });
-  }));
+  [["video", "#video-filters", () => renderVideos()], ["thumb", "#thumb-filters", () => renderThumbs()]].forEach(([secao, sel, render]) =>
+    $(sel).addEventListener("click", e => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      filtro[secao] = chip.dataset.filter;
+      render();
+    }));
 
   // ---------- Thumbs ----------
   const thumbMedia = th => th.imagem
     ? `<img src="${esc(th.imagem)}" alt="Thumbnail: ${esc(L(th, "titulo"))}" loading="lazy">`
     : `<span class="ph" style="--c:${esc(th.cor || "#ff5a1f")}"><span class="ph__text">${esc(L(th, "texto") || L(th, "titulo"))}</span></span>`;
   const renderThumbs = () => {
-    $("#thumb-grid").innerHTML = (window.THUMBS || []).map((th, i) => `
-      <button class="card reveal is-in ${th.destaque ? "card--big" : ""}" data-kind="thumb" data-i="${i}">
+    renderFilters("thumb", THUMBS, $("#thumb-filters"));
+    $("#thumb-grid").innerHTML = THUMBS.map((th, i) => onSite(th) ? `
+      <button class="card reveal is-in ${th.destaque ? "card--big" : ""}" data-kind="thumb" data-i="${i}" ${hiddenByFilter("thumb", th) ? "hidden" : ""}>
         <span class="card__media">
           ${th.ctr ? `<span class="badge badge--accent">CTR ${esc(th.ctr)}</span>` : ""}
           ${thumbMedia(th)}
         </span>
         <span class="card__info"><span><span class="card__title">${esc(L(th, "titulo"))}</span><br><span class="card__sub">${esc(th.canal)}</span></span></span>
-      </button>`).join("");
+      </button>` : "").join("");
   };
 
   // ---------- Lightbox ----------
@@ -261,5 +282,16 @@
 
   // ---------- Reveal ao rolar (só na primeira carga) ----------
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .12 });
-  $$(".reveal").forEach((el, i) => { el.classList.remove("is-in"); el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el); });
+  const reveal = els => els.forEach((el, i) => { el.classList.remove("is-in"); el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el); });
+  reveal($$(".reveal"));
+
+  fetch("data.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error(`data.json: HTTP ${r.status}`); return r.json(); })
+    .then(d => {
+      CATS = d.categorias || []; VIDEOS = d.videos || []; THUMBS = d.thumbs || [];
+      renderVideos();
+      renderThumbs();
+      reveal($$("#video-grid .reveal, #thumb-grid .reveal"));
+    })
+    .catch(e => console.error("Não consegui carregar os trabalhos.", e));
 })();

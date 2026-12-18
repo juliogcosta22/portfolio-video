@@ -73,11 +73,7 @@
       <div class="section__head">
         <span class="section__num mono">01</span>
         <h2 class="section__title">Edição de vídeo</h2>
-        <div class="filters" role="tablist" aria-label="Filtrar vídeos">
-          <button class="chip is-active" data-filter="todos" role="tab" aria-selected="true">Todos</button>
-          <button class="chip" data-filter="horizontal" role="tab" aria-selected="false">Horizontal</button>
-          <button class="chip" data-filter="vertical" role="tab" aria-selected="false">Vertical</button>
-        </div>
+        <div class="filters" id="video-filters" role="tablist" aria-label="Filtrar vídeos" hidden></div>
       </div>
       <div class="video-grid" id="video-grid"></div>
     </section>
@@ -87,6 +83,7 @@
       <div class="section__head">
         <span class="section__num mono">02</span>
         <h2 class="section__title">Thumbnails</h2>
+        <div class="filters" id="thumb-filters" role="tablist" aria-label="Filtrar thumbnails" hidden></div>
         <p class="section__note">Clique numa thumb pra ver em tamanho real.</p>
       </div>
       <div class="thumb-grid" id="thumb-grid"></div>
@@ -307,7 +304,6 @@
   </dialog>
 
   <script src="config.js"></script>
-  <script src="data.js"></script>
   <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>

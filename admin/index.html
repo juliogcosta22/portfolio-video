@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- O token do GitHub fica neste navegador: só scripts daqui e só a API do GitHub. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://avatars.githubusercontent.com https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Painel · Portfólio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm">
+  <header class="adm-bar">
+    <a class="brand" href="../" title="Ver o site"><span class="rec" aria-hidden="true"></span>JULIO <span class="adm-bar__tag mono">PAINEL</span></a>
+    <div class="adm-bar__status mono" id="status" hidden></div>
+    <div class="adm-bar__actions" id="bar-actions" hidden>
+      <a class="btn btn--sm" href="../" target="_blank" rel="noopener">Ver site</a>
+      <button class="btn btn--sm" type="button" id="discard" disabled>Descartar</button>
+      <button class="btn btn--sm btn--accent" type="button" id="publish" disabled>Publicar</button>
+      <span class="adm-user" id="user"></span>
+      <button class="link-btn mono" type="button" id="logout">Sair</button>
+    </div>
+  </header>
+
+  <!-- LOGIN ======================================================= -->
+  <main class="login" id="login">
+    <p class="login__kicker mono"><span class="rec" aria-hidden="true"></span>ACESSO RESTRITO</p>
+    <h1 class="login__title">Entrar no painel</h1>
+    <p class="login__lead">Só quem tem permissão de escrita no repositório <code class="mono" data-repo></code> consegue editar. Entre com um token pessoal do GitHub.</p>
+
+    <form class="login__form" id="login-form" novalidate>
+      <label class="field">
+        <span class="field__label">Token do GitHub</span>
+        <input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+      </label>
+      <label class="check"><input type="checkbox" id="remember"> <span>Lembrar neste navegador</span></label>
+      <button class="btn btn--accent" type="submit" id="login-btn">Entrar</button>
+      <p class="form-error" id="login-error" role="alert"></p>
+    </form>
+
+    <details class="login__help">
+      <summary>Como criar o token (uma vez só)</summary>
+      <ol>
+        <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li>Dê um nome (ex.: <i>Painel portfólio</i>) e escolha a validade.</li>
+        <li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha <b data-repo-name></b>.</li>
+        <li>Em <b>Permissions › Repository permissions</b>, mude <b>Contents</b> para <b>Read and write</b>.</li>
+        <li>Clique em <b>Generate token</b>, copie e cole aqui.</li>
+      </ol>
+      <p>O token vai direto deste navegador pro GitHub; não passa por nenhum outro lugar. Em computador compartilhado, não marque "Lembrar".</p>
+    </details>
+  </main>
+
+  <!-- EDITOR ====================================================== -->
+  <main class="editor" id="editor" hidden>
+    <nav class="tabs" role="tablist" aria-label="Seções do painel">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="video">Vídeos <span class="tab__count mono" data-count="video"></span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="thumb">Thumbs <span class="tab__count mono" data-count="thumb"></span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="cats">Categorias <span class="tab__count mono" data-count="cats"></span></button>
+    </nav>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </main>
+
+  <!-- EDITAR TRABALHO ============================================= -->
+  <dialog class="item-dialog" id="item-dialog" aria-labelledby="item-title">
+    <form method="dialog" id="item-form" novalidate>
+      <header class="item-dialog__head">
+        <h2 id="item-title"></h2>
+        <button class="icon-btn" type="button" value="cancel" data-close aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="item-dialog__body" id="item-fields"></div>
+      <footer class="item-dialog__foot">
+        <p class="form-error" id="item-error" role="alert"></p>
+        <button class="btn btn--sm" type="button" data-close>Cancelar</button>
+        <button class="btn btn--sm btn--accent" type="submit">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="../config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

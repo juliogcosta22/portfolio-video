@@ -12,11 +12,21 @@ Site estático, sem build: `index.html` + `styles.css` + `script.js`.
 Abrir com qualquer servidor local, ex.: `npx http-server . -p 5300 -c-1`.
 
 ## Onde editar o quê
-- `config.js` — nome, contatos (e-mail, WhatsApp, Instagram, YouTube) e `formEndpoint`.
-- `data.js` — lista de thumbs e vídeos. **Hoje só tem exemplos**; trocar pelos trabalhos reais.
-  - Thumbs: imagens em `assets/thumbs/` (1280×720). Sem imagem, o site desenha um placeholder.
-  - Vídeos: basta o ID do YouTube; a capa vem do YouTube automaticamente.
+- `config.js` — nome, contatos (e-mail, WhatsApp, Instagram, YouTube), `formEndpoint` e `admin.repo`/`admin.branch`.
+- `data.json` — categorias, vídeos e thumbs. **Hoje só tem exemplos.** Editar pelo painel `/admin/`, não à mão.
+  - Thumbs: imagens em `assets/thumbs/`. Sem imagem, o site desenha um placeholder.
+  - Vídeos: basta o ID do YouTube; a capa vem do YouTube automaticamente (`capa` opcional em `assets/videos/`).
 - `styles.css` — tokens de cor/fonte no `:root`.
+
+## Painel `/admin/` (só o Julio edita)
+- Site continua estático: o painel lê e grava `data.json` (+ imagens) direto no GitHub pela API.
+- Acesso = token pessoal do GitHub (fine-grained, só este repo, Contents: Read and write). Sem token com escrita, o painel não faz nada.
+- "Publicar" = 1 commit no `main` com o `data.json` e as imagens novas. O site muda quando o deploy terminar.
+  Se o `data.json` mudou no GitHub depois que o painel abriu, a publicação é recusada (recarregar e refazer).
+- Categorias: cada uma é de `video` ou `thumb`, tem `visivel` e vira chip de filtro no site, na ordem do painel.
+  Aparece no site o item com `visivel !== false` cuja categoria não está desligada. Item sem categoria aparece em "Todos".
+- O `id` da categoria nunca muda (renomear só troca `nome`/`nome_en`); os itens apontam pro `id`.
+- `admin/index.html` tem CSP restrita (só scripts próprios, conexão só com api.github.com) pra proteger o token. Não colocar script de terceiros lá.
 
 ## Direção visual (decidida)
 - Conceito: **ilha de edição**. Fundo grafite, monitores "PROGRAM/SOURCE", timeline com playhead, timecode rodando.
@@ -29,7 +39,7 @@ Abrir com qualquer servidor local, ex.: `npx http-server . -p 5300 -c-1`.
 - Idioma inicial: `?lang=en` / `?lang=pt` na URL › última escolha do visitante › idioma do navegador.
 - **O português no `index.html` é a fonte.** `i18n.js` guarda só o inglês, com o texto exato em PT como chave.
   Mudou ou criou um texto no HTML? Adicione/atualize a chave em `i18n.js`, senão ele fica em PT na versão EN.
-- Trabalhos (`data.js`) e `config.js`: cada campo de texto aceita uma versão `_en` (`titulo_en`, `resumo_en`, `funcao_en`…). Sem ela, aparece o PT.
+- Trabalhos e categorias (`data.json`) e `config.js`: cada campo de texto aceita uma versão `_en` (`titulo_en`, `resumo_en`, `nome_en`, `funcao_en`…). Sem ela, aparece o PT.
 - O pedido de orçamento sai no idioma que o visitante estava usando.
 - Faixas de investimento: R$ no PT e US$ no EN. As de US$ vêm da pesquisa abaixo. Valores ficam em `i18n.js`.
 
@@ -72,7 +82,7 @@ long-form US$ 150–300; acima de US$ 300 é documentário/video essay premium o
 
 ## Pendências
 - [ ] Trocar contatos em `config.js`.
-- [ ] Colocar thumbs e vídeos reais em `data.js` / `assets/`.
+- [ ] Colocar thumbs e vídeos reais pelo painel `/admin/` (criar o token do GitHub uma vez).
 - [ ] Criar form no Formspree e colar o endpoint.
 - [ ] Publicar (Vercel ou GitHub Pages ligado ao repo).
 - [ ] Domínio próprio (opcional).

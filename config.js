@@ -22,4 +22,11 @@ window.SITE = {
   // Enquanto estiver vazio, o formulário monta a mensagem e abre
   // WhatsApp ou e-mail com tudo preenchido.
   formEndpoint: "",
+
+  // Painel /admin: repositório onde o data.json e as imagens são salvos.
+  // Só edita quem tiver um token do GitHub com escrita neste repositório.
+  admin: {
+    repo: "JulioGCosta22/portfolio-video",
+    branch: "main",
+  },
 };
