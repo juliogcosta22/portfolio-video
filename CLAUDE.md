@@ -26,6 +26,7 @@ Abrir com qualquer servidor local, ex.: `npx http-server . -p 5300 -c-1`.
 - Categorias: cada uma é de `video` ou `thumb`, tem `visivel` e vira chip de filtro no site, na ordem do painel.
   Aparece no site o item com `visivel !== false` cuja categoria não está desligada. Item sem categoria aparece em "Todos".
 - O `id` da categoria nunca muda (renomear só troca `nome`/`nome_en`); os itens apontam pro `id`.
+- No `admin/`, caminhos de CSS/JS/imagem são absolutos (`/admin/admin.js`): o Vercel serve `/admin` sem barra e caminho relativo quebra.
 - `admin/index.html` tem CSP restrita (só scripts próprios, conexão só com api.github.com) pra proteger o token. Não colocar script de terceiros lá.
 
 ## Direção visual (decidida)
@@ -84,5 +85,5 @@ long-form US$ 150–300; acima de US$ 300 é documentário/video essay premium o
 - [ ] Trocar contatos em `config.js`.
 - [ ] Colocar thumbs e vídeos reais pelo painel `/admin/` (criar o token do GitHub uma vez).
 - [ ] Criar form no Formspree e colar o endpoint.
-- [ ] Publicar (Vercel ou GitHub Pages ligado ao repo).
+- [x] Publicar: Vercel (projeto `portfolio-video`), https://portfolio-video-chi.vercel.app, deploy a cada push no `main`.
 - [ ] Domínio próprio (opcional).

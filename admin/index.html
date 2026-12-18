@@ -10,15 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body class="adm">
   <header class="adm-bar">
-    <a class="brand" href="../" title="Ver o site"><span class="rec" aria-hidden="true"></span>JULIO <span class="adm-bar__tag mono">PAINEL</span></a>
+    <a class="brand" href="/" title="Ver o site"><span class="rec" aria-hidden="true"></span>JULIO <span class="adm-bar__tag mono">PAINEL</span></a>
     <div class="adm-bar__status mono" id="status" hidden></div>
     <div class="adm-bar__actions" id="bar-actions" hidden>
-      <a class="btn btn--sm" href="../" target="_blank" rel="noopener">Ver site</a>
+      <a class="btn btn--sm" href="/" target="_blank" rel="noopener">Ver site</a>
       <button class="btn btn--sm" type="button" id="discard" disabled>Descartar</button>
       <button class="btn btn--sm btn--accent" type="button" id="publish" disabled>Publicar</button>
       <span class="adm-user" id="user"></span>
@@ -48,7 +48,7 @@
         <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
         <li>Dê um nome (ex.: <i>Painel portfólio</i>) e escolha a validade.</li>
         <li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha <b data-repo-name></b>.</li>
-        <li>Em <b>Permissions › Repository permissions</b>, mude <b>Contents</b> para <b>Read and write</b>.</li>
+        <li>Em <b>Permissions</b>, clique em <b>Add permissions</b>, busque e marque <b>Contents</b>. Na lista, troque o acesso dele de <b>Read-only</b> para <b>Read and write</b>.</li>
         <li>Clique em <b>Generate token</b>, copie e cole aqui.</li>
       </ol>
       <p>O token vai direto deste navegador pro GitHub; não passa por nenhum outro lugar. Em computador compartilhado, não marque "Lembrar".</p>
@@ -83,7 +83,7 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="../config.js"></script>
-  <script src="admin.js"></script>
+  <script src="/config.js"></script>
+  <script src="/admin/admin.js"></script>
 </body>
 </html>

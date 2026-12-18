@@ -88,8 +88,8 @@
   const swap = (arr, a, b) => { [arr[a], arr[b]] = [arr[b], arr[a]]; };
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
-  // Imagem do repo: tenta a do site (../caminho); se ainda não foi publicada no deploy, cai pro GitHub.
-  const imgTag = path => `<img src="${esc(previews.get(path) || `../${path}`)}" data-path="${esc(path)}" alt="">`;
+  // Imagem do repo: tenta a do site (/caminho); se ainda não foi publicada no deploy, cai pro GitHub.
+  const imgTag = path => `<img src="${esc(previews.get(path) || `/${path}`)}" data-path="${esc(path)}" alt="">`;
   document.addEventListener("error", e => {
     const img = e.target;
     if (img.tagName !== "IMG" || !img.dataset.path || img.dataset.fallback) return;
