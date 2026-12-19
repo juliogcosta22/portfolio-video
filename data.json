@@ -15,12 +15,13 @@
     {"titulo":"Anúncio de produto","titulo_en":"Product ad","canal":"Marca Exemplo","categoria":"comercial","formato":"vertical","youtube":"","capa":"","duracao":"0:30","cor":"#ff2e63","resumo":"Hook nos 2 primeiros segundos, versão 9:16 e 1:1.","resumo_en":"Hook in the first 2 seconds, 9:16 and 1:1 versions.","visivel":false}
   ],
   "thumbs": [
-    {"titulo":"Guia completo para iniciantes","titulo_en":"Ultimate guide for begginers","canal":"JulioSlippy","categoria":"nova-cdw1","texto":"","ctr":"3,8%","cor":"#ff5a1f","visivel":true,"imagem":"assets/thumbs/thumb-mxsepd69.webp"},
     {"titulo":"10 Movimentações que vão mudar sua gameplay do Deadlock","titulo_en":"10 moviments that will level you up on Deadlock","canal":"JulioSlippy","categoria":"nova-cdw1","imagem":"assets/thumbs/passei-24h-no-deserto-mxsej26z.webp","texto":"","cor":"#ff5a1f","destaque":true,"ctr":"5,4%","visivel":true},
-    {"titulo":"Testei o celular mais barato","titulo_en":"I tested the cheapest phone","canal":"Tech Exemplo","categoria":"tech","imagem":"","texto":"R$ 199?!","cor":"#2b6bff","ctr":"11,8%","visivel":true},
-    {"titulo":"O fim do meu carro","titulo_en":"The end of my car","canal":"Garagem Exemplo","categoria":"entretenimento","imagem":"","texto":"ACABOU.","texto_en":"IT'S OVER.","cor":"#e8ff3a","visivel":true},
-    {"titulo":"Reagindo ao pior restaurante","titulo_en":"Reacting to the worst restaurant","canal":"Canal Exemplo","categoria":"entretenimento","imagem":"","texto":"NOTA 0","texto_en":"ZERO STARS","cor":"#ff2e63","ctr":"9,6%","visivel":true},
-    {"titulo":"Montei um PC de 1 milhão","titulo_en":"I built a 1 million PC","canal":"Tech Exemplo","categoria":"tech","imagem":"","texto":"1.000.000","cor":"#00d1a0","visivel":true},
-    {"titulo":"Ninguém sabe disso","titulo_en":"Nobody knows this","canal":"Curiosidades","categoria":"entretenimento","imagem":"","texto":"SEGREDO","texto_en":"SECRET","cor":"#b26bff","visivel":true}
+    {"titulo":"Guia completo para iniciantes","titulo_en":"Ultimate guide for begginers","canal":"JulioSlippy","categoria":"nova-cdw1","texto":"","ctr":"3,8%","cor":"#ff5a1f","visivel":true,"imagem":"assets/thumbs/thumb-mxsepd69.webp"},
+    {"titulo":"Novo herói Deadman Danny","titulo_en":"New hero Deadman Danny","canal":"","categoria":"entretenimento","texto":"","cor":"#ff5a1f","visivel":true,"imagem":"assets/thumbs/thumb-mxtsm9w0.webp"},
+    {"titulo":"Testei o celular mais barato","titulo_en":"I tested the cheapest phone","canal":"Tech Exemplo","categoria":"tech","imagem":"","texto":"R$ 199?!","cor":"#2b6bff","ctr":"11,8%","visivel":false},
+    {"titulo":"O fim do meu carro","titulo_en":"The end of my car","canal":"Garagem Exemplo","categoria":"entretenimento","imagem":"","texto":"ACABOU.","texto_en":"IT'S OVER.","cor":"#e8ff3a","visivel":false},
+    {"titulo":"Reagindo ao pior restaurante","titulo_en":"Reacting to the worst restaurant","canal":"Canal Exemplo","categoria":"entretenimento","imagem":"","texto":"NOTA 0","texto_en":"ZERO STARS","cor":"#ff2e63","ctr":"9,6%","visivel":false},
+    {"titulo":"Montei um PC de 1 milhão","titulo_en":"I built a 1 million PC","canal":"Tech Exemplo","categoria":"tech","imagem":"","texto":"1.000.000","cor":"#00d1a0","visivel":false},
+    {"titulo":"Ninguém sabe disso","titulo_en":"Nobody knows this","canal":"Curiosidades","categoria":"entretenimento","imagem":"","texto":"SEGREDO","texto_en":"SECRET","cor":"#b26bff","visivel":false}
   ]
 }
